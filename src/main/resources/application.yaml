@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: seat-booking-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/seat_booking}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      # Seconds to wait for a locked row. The MySQL default of 50 would tie up the connection pool.
+      connection-init-sql: SET SESSION innodb_lock_wait_timeout = 5
+  jackson:
+    deserialization:
+      # Otherwise an id such as 10.9 is cut to 10, which is a different seat.
+      accept-float-as-int: false
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that entities match it.
+    # The MySQL dialect is detected automatically from the connection.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
